@@ -1,5 +1,6 @@
 'use client';
 
+import VariantStock from '@/components/admin/VariantStock';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import MercadoLibreImport from './MercadoLibreImport';
@@ -129,6 +130,7 @@ export default function MercadoLibreIntegration() {
           <button onClick={() => loadVariations(product)} disabled={loadingVariations === product._id || !status?.isConnected} className="border border-blue-700 text-blue-700 rounded px-3 py-2 text-sm hover:bg-blue-50 disabled:opacity-50">{loadingVariations === product._id ? 'Consultando…' : 'Consultar variantes'}</button>
           <button onClick={() => saveLink(product)} disabled={saving === product._id} className="border border-gray-900 rounded px-3 py-2 text-sm hover:bg-gray-900 hover:text-white disabled:opacity-50">{saving === product._id ? 'Guardando…' : 'Guardar'}</button>
           </div>
+          <VariantStock variants={product.variants} expanded={!!product.mercadoLibre?.itemId?.trim()} />
           {marketplaceVariations[product._id] && <div className="mt-3 rounded bg-blue-50 p-3 text-xs text-blue-950"><p className="font-medium">{marketplaceVariations[product._id].title}</p>{marketplaceVariations[product._id].variations.length ? <ul className="mt-2 space-y-1">{marketplaceVariations[product._id].variations.map((variation) => <li key={variation.id}><code className="font-mono">{variation.id}</code> · {variation.attributes.map((attribute) => `${attribute.name}: ${attribute.value}`).join(' · ')} · Stock ML: {variation.availableQuantity}</li>)}</ul> : <p className="mt-1">Esta publicación no tiene variantes.</p>}</div>}
           {product.variants?.length > 0 && <details className="mt-3 text-sm"><summary className="cursor-pointer text-gray-700">IDs de variantes de Mercado Libre</summary><div className="mt-2 space-y-2">
             {product.variants.map((variant) => { const mapping = product.mercadoLibre?.variationMappings?.find((entry) => (variant.sku && entry.sku === variant.sku) || (!variant.sku && entry.size === variant.size && entry.color === variant.color)); return <label key={variant._id || `${variant.size}-${variant.color}`} className="flex items-center gap-3 text-xs text-gray-600"><span className="min-w-32">{variant.size} / {variant.color} ({variant.sku || 'sin SKU'})</span><input value={mapping?.variationId || ''} onChange={(event) => setVariationId(index, variant, event.target.value)} placeholder="ID de variante ML" className="border rounded px-2 py-1 text-sm" /></label>; })}

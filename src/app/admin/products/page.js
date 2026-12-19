@@ -1,5 +1,6 @@
 'use client';
 
+import VariantStock from '@/components/admin/VariantStock';
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
@@ -374,6 +375,7 @@ export default function ProductsAdminPage() {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                         {product.stock}
+                        <VariantStock variants={product.variants} />
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                         {product.featured ? (
